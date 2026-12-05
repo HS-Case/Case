@@ -1,0 +1,6 @@
+#!name=抖音选品系统及代理后台去水印
+#!desc=去除抖音选品系统和代理后台水印
+[Script]
+DY_wm = type=http-response,pattern=^https?://([^/]+\.)?(subsidy\.product\.fudai\.life|agent\.product\.1pha\.cn)/,requires-body=true,script-path=https://raw.githubusercontent.com/HS-Case/Case/main/Surge/js/DY_wm.js
+[MITM]
+hostname = %APPEND% *.subsidy.product.fudai.life
