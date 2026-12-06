@@ -1,0 +1,8 @@
+#!name=AdTouch去水印
+#!desc=去除AdTouch选品库水印
+
+[Script]
+AT_wm = type=http-response,pattern=^https://atsa\.lanjingads\.com/,requires-body=true,script-path=https://raw.githubusercontent.com/HS-Case/Case/main/Surge/js/AT_wm.js
+
+[MITM]
+hostname = %APPEND% atsa.lanjingads.com
