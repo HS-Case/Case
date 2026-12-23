@@ -1,0 +1,18 @@
+#!name=亚朵净化
+#!desc=移除开屏广告；移除首页入口、推荐酒店、亚朵品牌、推荐更多、营销轮播及底部页脚；移除亚朵星球页面内容；移除会员页任务中心、积分商城与积分换房。
+#!category=去广告
+#!arguments=splash:true,homeEntry:true,homeHotel:true,homeBrand:true,homeRecommend:true,homeCarousel:true,homeFooter:true,planet:true,memberTask:true,memberPointMall:true,memberPointEntry:true,memberPointExchange:true
+#!arguments-desc=splash:开屏广告\nhomeEntry:首页入口\nhomeHotel:首页推荐酒店\nhomeBrand:首页亚朵品牌\nhomeRecommend:首页推荐更多\nhomeCarousel:首页营销轮播\nhomeFooter:首页底部页脚\nplanet:亚朵星球页面内容\nmemberTask:会员页任务中心\nmemberPointMall:会员页积分商城\nmemberPointEntry:会员页积分商城入口\nmemberPointExchange:会员页积分换房
+
+[Script]
+亚朵开屏广告移除 = type=http-response,pattern=^https://api2\.yaduo\.com/atourlife/activity/appLaunch,requires-body=true,script-path=https://raw.githubusercontent.com/HS-Case/Case/main/Surge/js/atour_clean.js,argument="splash={{{splash}}}",max-size=-1
+亚朵首页入口、品牌与营销轮播移除 = type=http-response,pattern=^https://user-gateway\.yaduo\.com/api/hotel/home/resource,requires-body=true,script-path=https://raw.githubusercontent.com/HS-Case/Case/main/Surge/js/atour_clean.js,argument="homeEntry={{{homeEntry}}}&homeBrand={{{homeBrand}}}&homeCarousel={{{homeCarousel}}}",max-size=-1
+亚朵首页推荐酒店移除 = type=http-response,pattern=^https://api2\.yaduo\.com/atourlife/chain/homeChainPriceDetail,requires-body=true,script-path=https://raw.githubusercontent.com/HS-Case/Case/main/Surge/js/atour_clean.js,argument="homeHotel={{{homeHotel}}}",max-size=-1
+亚朵首页推荐更多与底部页脚移除 = type=http-response,pattern=^https://user-gateway\.yaduo\.com/api/hotel/home/recommend,requires-body=true,script-path=https://raw.githubusercontent.com/HS-Case/Case/main/Surge/js/atour_clean.js,argument="homeRecommend={{{homeRecommend}}}&homeCarousel={{{homeCarousel}}}&homeFooter={{{homeFooter}}}",max-size=-1
+亚朵星球页面内容移除 = type=http-response,pattern=^https://h5mall\.yaduo\.com/pages/mallIndex/index(\?.*)?$,requires-body=true,script-path=https://raw.githubusercontent.com/HS-Case/Case/main/Surge/js/atour_clean.js,argument="planet={{{planet}}}",max-size=-1
+亚朵星球脚本与样式资源移除 = type=http-response,pattern=^https://ack-frontend-oss\.yaduo\.com/static-all/atour-planet-h5/.*\.(js|css)(\?.*)?$,requires-body=true,script-path=https://raw.githubusercontent.com/HS-Case/Case/main/Surge/js/atour_clean.js,argument="planet={{{planet}}}",max-size=-1
+亚朵会员页任务中心、积分商城与积分换房移除 = type=http-response,pattern=^https://api2\.yaduo\.com/atourlife/member/queryMarketingDataV2,requires-body=true,script-path=https://raw.githubusercontent.com/HS-Case/Case/main/Surge/js/atour_clean.js,argument="memberTask={{{memberTask}}}&memberPointMall={{{memberPointMall}}}&memberPointExchange={{{memberPointExchange}}}",max-size=-1
+亚朵会员页积分商城入口移除 = type=http-response,pattern=^https://api2\.yaduo\.com/atourlife/member/queryCommonFunctionEntries,requires-body=true,script-path=https://raw.githubusercontent.com/HS-Case/Case/main/Surge/js/atour_clean.js,argument="memberPointEntry={{{memberPointEntry}}}",max-size=-1
+
+[MITM]
+hostname = %APPEND% h5mall.yaduo.com, ack-frontend-oss.yaduo.com, user-gateway.yaduo.com, api2.yaduo.com
