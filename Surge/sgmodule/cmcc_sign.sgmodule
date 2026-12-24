@@ -1,0 +1,16 @@
+#!name=中国移动签到
+#!desc=中国移动 App 签到有礼自动签到 + 领奖。先打开中国移动 App → 我的 → 签到有礼 进入签到页一次抓取 CK，之后每天 8:05 自动签到。原脚本 ZenmoFeiShi/Qx（QX 版），此为 Surge 适配版。
+#!author=ZenMoFiShi（Surge 适配版）
+#!category=签到
+
+[Script]
+中国移动 CK（活动请求） = type=http-request,pattern=^https://wx\.10086\.cn/qwhdhub/api/mark/,requires-body=false,max-size=0,script-path=https://raw.githubusercontent.com/HS-Case/Case/main/Surge/js/cmcc_sign.js
+中国移动 CK（活动页响应） = type=http-response,pattern=^https://wx\.10086\.cn/qwhdhub/qwhdmark/,requires-body=false,max-size=0,script-path=https://raw.githubusercontent.com/HS-Case/Case/main/Surge/js/cmcc_sign.js
+中国移动 CK（登录请求） = type=http-request,pattern=^https://wx\.10086\.cn/qwhdsso/appTokenLogin,requires-body=true,max-size=65536,script-path=https://raw.githubusercontent.com/HS-Case/Case/main/Surge/js/cmcc_sign.js
+中国移动 CK（登录响应） = type=http-response,pattern=^https://wx\.10086\.cn/qwhdsso/appTokenLogin,requires-body=true,max-size=65536,script-path=https://raw.githubusercontent.com/HS-Case/Case/main/Surge/js/cmcc_sign.js
+中国移动 CK（自动登录请求） = type=http-request,pattern=^https://client\.app\.coc\.10086\.cn/biz-orange/LN/.+autoLogin,requires-body=true,max-size=262144,script-path=https://raw.githubusercontent.com/HS-Case/Case/main/Surge/js/cmcc_sign.js
+中国移动 CK（自动登录响应） = type=http-response,pattern=^https://client\.app\.coc\.10086\.cn/biz-orange/LN/.+autoLogin,requires-body=true,max-size=262144,script-path=https://raw.githubusercontent.com/HS-Case/Case/main/Surge/js/cmcc_sign.js
+中国移动签到 = type=cron,cronexp=5 8 * * *,timeout=120,script-path=https://raw.githubusercontent.com/HS-Case/Case/main/Surge/js/cmcc_sign.js
+
+[MITM]
+hostname = %APPEND% wx.10086.cn, client.app.coc.10086.cn
